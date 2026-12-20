@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthConnect - Integrated Health &amp; Social Welfare Platform</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Leaflet.js Maps CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- Fullscreen Auth Container (Login / Register) -->
+  <div id="authContainer" style="display: none;"></div>
+
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Application Layout -->
+  <div class="app-layout" id="appLayout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <a href="#/dashboard" class="sidebar-brand">
+        <div class="icon"><i class="fas fa-heartbeat"></i></div>
+        <div class="name">HealthConnect</div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Core Services</div>
+
+        <a href="#/dashboard" class="sidebar-link active">
+          <i class="fas fa-table-columns"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#/medicines" class="sidebar-link">
+          <i class="fas fa-pills" style="color:var(--accent);"></i>
+          <span>Medicines &amp; Reminders</span>
+        </a>
+
+        <a href="#/appointments" class="sidebar-link">
+          <i class="fas fa-calendar-check" style="color:var(--primary);"></i>
+          <span>Appointments</span>
+        </a>
+
+        <a href="#/records" class="sidebar-link">
+          <i class="fas fa-file-medical" style="color:var(--purple);"></i>
+          <span>Digital Health Vault</span>
+        </a>
+
+        <div class="sidebar-section-label">Welfare &amp; Rapid Response</div>
+
+        <a href="#/facilities" class="sidebar-link">
+          <i class="fas fa-map-location-dot" style="color:var(--warning);"></i>
+          <span>Facility Finder (Map)</span>
+        </a>
+
+        <a href="#/emergency" class="sidebar-link" style="color:var(--danger);">
+          <i class="fas fa-shield-halved"></i>
+          <span>Emergency SOS</span>
+          <span class="sos-dot"></span>
+        </a>
+
+        <a href="#/donors" class="sidebar-link">
+          <i class="fas fa-droplet" style="color:var(--pink);"></i>
+          <span>Blood Donor Network</span>
+        </a>
+
+        <a href="#/carecircle" class="sidebar-link">
+          <i class="fas fa-people-roof" style="color:var(--teal);"></i>
+          <span>Care Circle</span>
+        </a>
+
+        <div class="sidebar-section-label">Account &amp; System</div>
+
+        <a href="#/profile" class="sidebar-link">
+          <i class="fas fa-user-gear"></i>
+          <span>Profile &amp; Vitals</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#/login" onclick="event.preventDefault(); window.HC_Auth.logout();">
+          <i class="fas fa-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+
+      <!-- Top Application Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="header-title" style="display:flex;align-items:center;gap:8px;">
+            <span style="color:var(--primary);font-weight:700;">HealthConnect</span>
+            <span style="color:var(--text-muted);">&bull;</span>
+            <span style="font-size:0.85rem;color:var(--text-muted);">Integrated Health &amp; Social Welfare</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <a href="#/profile" style="text-decoration:none;">
+            <div class="header-user">
+              <div class="header-avatar" id="headerAvatar">HC</div>
+              <span class="header-user-name" id="headerUserName">User</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- View Injection Container -->
+      <main class="main-content" id="viewContainer"></main>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Mount Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Application Scripts (Loaded in dependency order) -->
+  <script src="data/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+
+  <!-- Views -->
+  <script src="js/views/auth.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/medicines.js"></script>
+  <script src="js/views/appointments.js"></script>
+  <script src="js/views/records.js"></script>
+  <script src="js/views/facilities.js"></script>
+  <script src="js/views/emergency.js"></script>
+  <script src="js/views/donors.js"></script>
+  <script src="js/views/carecircle.js"></script>
+  <script src="js/views/profile.js"></script>
+
+  <!-- Router & Bootstrap -->
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
